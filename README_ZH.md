@@ -1,0 +1,174 @@
+# VoiceMode Kit for Flutter 🎙️
+
+[English](README.md) | **简体中文**
+
+**Flutter 全屏语音助手界面套件**：呼吸球体、实时声纹波形、实时字幕、五态状态机，配一个可替换的 `VoiceEngine` 适配器和一套脚本化的 Mock 引擎。**零第三方依赖。**
+
+> 本仓库是产品展示页 —— 只放说明文档、商业许可和截图，**不含任何源代码**。完整 Flutter 源码（`flutter_voice_mode_kit` 1.0.0）作为付费套件出售。
+
+| 渠道 | 价格 | 商品页 |
+| --- | --- | --- |
+| **Gumroad**（一次买断，含源码 ZIP） | **$2.90** | [stephencolor.gumroad.com/l/flutter-voice-mode-kit](https://stephencolor.gumroad.com/l/flutter-voice-mode-kit) |
+| **Codester**（一次买断，含源码） | **$15** | [codester.com/items/76671](https://www.codester.com/items/76671/voicemode-flutter-voice-assistant-ui-kit) |
+
+## 界面
+
+七个界面全部随套件提供：首页、权限预解释、聆听、思考、播报、历史、设置。
+
+![VoiceMode Kit for Flutter — 全部界面](showcase/7-screens-overview.png)
+
+一次完整的语音轮次（点按 → 聆听涟漪 → 思考轨道 → 播报球体 → 字幕落出回复）：
+
+![一次完整的语音轮次](showcase/demo-voice-turn.gif)
+
+| 聆听 | 思考 | 播报 |
+| --- | --- | --- |
+| ![聆听](showcase/screen-3-listening.png) | ![思考](showcase/screen-4-thinking.png) | ![播报](showcase/screen-5-speaking.png) |
+
+| 权限预解释 | 会话历史 | 语音设置 |
+| --- | --- | --- |
+| ![权限预解释](showcase/screen-2-primer.png) | ![会话历史](showcase/screen-6-history.png) | ![语音设置](showcase/screen-7-settings.png) |
+
+## 它解决什么问题
+
+语音助手的难点很少在“调用语音识别”，而在用户说完那句之后、第一句回答出来之前 —— 屏幕上到底在发生什么。自己动手做，几乎都会踩到同一批坑：
+
+- 波形停在最后一帧，看不出麦克风其实已经关了；
+- 识别结果是“部分 → 最终”两段，直接塞进 `Text` 会抖、会闪、会把用户正在往上翻的列表拽回底部；
+- 等待回复时整个界面一片空白，用户不确定是不是卡死了；
+- 说完一句后还想补一句，却没有入口；
+- 权限弹窗被拒绝后直接走进死胡同，没有文字输入这条退路。
+
+VoiceMode Kit 把这段体验拆成五个明确状态，每个状态一种动效，全部由 `VoiceController` 从引擎事件推导出来。你接 Whisper、`speech_to_text`、还是自建 TTS，界面一行都不用改。
+
+## 五态状态机
+
+| 状态 | 由什么触发 | 视觉表现 | 用户此时能做什么 |
+| --- | --- | --- | --- |
+| `idle` 待机 | 初始状态 / 一轮对话结束 | 球体缓慢呼吸 | 按住或点按麦克风开始说话 |
+| `listening` 聆听 | `VoiceLevelEvent`、`UserPartialEvent` | 声纹涟漪随音量起伏，字幕淡显部分识别结果 | 停止说话、取消本轮 |
+| `processing` 思考 | `UserFinalEvent` | 轨道环旋转 | 等待回复，可中止 |
+| `speaking` 播报 | `AssistantPartialEvent`、`AssistantReplyEvent` | 球体随播报幅度变形，字幕逐字落出 | 打断播报、直接追问 |
+| `error` 出错 | `VoiceErrorEvent` | 单次脉冲提示，不摇晃不跳变 | 重试、转文字输入 |
+
+## 核心特性
+
+| 能力 | 说明 |
+| --- | --- |
+| 五种状态的独立动效 | 待机呼吸、聆听涟漪、思考轨道、播报变形、出错脉冲，各自一条动画曲线 |
+| 点按 + 按住两种说话方式 | `MicButton` 同时支持 tap-to-toggle 与 hold-to-talk，指针移出 / 系统中断会自动取消，防误触 |
+| 部分识别结果的处理 | `TranscriptView` 把 partial 淡显、final 定稿，新内容自动滚到底，但用户一开始手动上滑就让位 |
+| 权限预解释页 | 在系统弹窗之前先讲清楚要什么权限、用来做什么；被拒绝后跳到文字输入，不留死角 |
+| 会话历史 | 只收录已完成的轮次，滑动删除并支持撤销 |
+| 语音设置 | 音色选择、语速、触感反馈、波形样式（柱状 / 镜像） |
+| 明暗双主题 | 通过 `ThemeExtension` 提供预设，状态栏字色自动匹配 |
+| 无障碍 | 全量语义标签、跟随系统“减弱动态效果”（`MediaQuery.disableAnimations`） |
+| 绘制开销可控 | 绘制器全部包在 `RepaintBoundary` 内，球体只跑一个 `AnimationController` |
+| 窄屏与横屏 | 320 px 宽度、横屏均无溢出 |
+
+## 套件内容
+
+| 模块 | 作用 |
+| --- | --- |
+| `BreathingOrb` | 五态各自的球体动效：待机呼吸、聆听涟漪、思考轨道、播报声纹、出错脉冲 |
+| `WaveformBars` | 声幅历史绘制器，柱状与镜像两种风格 |
+| `MicButton` | 点按切换 **与** 按住说话，指针取消安全，过滤误触 |
+| `TranscriptView` | 部分结果淡显 → 定稿，自动滚动且让位于用户手动滚动 |
+| `VoiceController` | `ChangeNotifier`，把引擎事件折叠成五态状态机 |
+| `VoiceEngine` | 抽象适配器：接 `speech_to_text`、Whisper 或任意 TTS，都不必改组件 |
+| `MockVoiceEngine` | 脚本化对话，带真实感的部分结果与网络延迟，完全离线可跑 |
+| `PermissionPrimerScreen` | 权限预解释页，拒绝后转到文字输入 |
+| `SessionHistoryScreen` | 已完成会话列表，滑动删除可撤销 |
+| `VoiceSettingsScreen` | 音色、语速、触感与波形设置 |
+
+## 快速开始
+
+```bash
+flutter create my_app
+cd my_app
+# 把套件里的 lib/ 放进去，然后：
+flutter run   # 演示 App 直接接在 MockVoiceEngine 上 —— 不用 Key，不用配置
+```
+
+```dart
+import 'package:flutter_voice_mode_kit/voice_mode.dart';
+
+final controller = VoiceController(engine: MockVoiceEngine());
+
+Navigator.of(context).push(MaterialPageRoute(
+  builder: (_) => PermissionPrimerScreen(controller: controller),
+));
+
+// 上线时只换这一行：
+// final controller = VoiceController(engine: MySpeechToTextEngine());
+```
+
+## 接入真实语音
+
+实现一次适配器即可，UI 不需要任何改动：
+
+```dart
+class MySpeechToTextEngine implements VoiceEngine {
+  @override
+  Stream<VoiceEvent> get events => _events.stream;   // 发出上面那几种事件
+
+  @override
+  Future<void> startListening() async {
+    // speech_to_text.listen(onResult: …) → 发 UserPartialEvent / UserFinalEvent
+    // 它自己的音量流 → 发 VoiceLevelEvent
+  }
+
+  @override
+  Future<void> stopListening() async { /* … */ }
+
+  @override
+  Future<void> sendUserText(String text) async { /* … */ }
+
+  @override
+  Future<bool> requestPermission() async { /* … */ }
+
+  @override
+  void dispose() { /* … */ }
+}
+```
+
+下载包里的 README 附了完整接入步骤，包括用 `shared_preferences` 持久化 `VoiceSettings` 的示例代码。
+
+## 质量基线与实测数据
+
+- **70 项测试、8 个测试文件，全部通过**
+- `flutter analyze`：**0 issues**（Flutter 3.50.0 / Dart 3.14.0）
+- **零第三方依赖**（`flutter_lints` 仅作为开发依赖）
+- 320 px 窄屏、横屏下均无溢出
+- 跟随系统“减弱动态效果”开关
+- 全量无障碍语义标签
+- 绘制隔离（`RepaintBoundary`），单个 `AnimationController` 驱动球体
+- 明暗双主题经 `ThemeExtension` 提供
+
+## 环境要求
+
+- Flutter 3.35 → 3.50+（用到 `RadioGroup` 与 `Color.withValues`），Dart 3.9+
+- 演示 App 可在 Flutter 能绘制的所有平台运行；真实语音能力取决于你接入的引擎
+
+## 商业授权
+
+商业许可：可用于**任意数量**的自营 App 与客户项目，并直接售卖成品；**不得转售套件源码本身**。完整条款见下载包内的 `LICENSE-COMMERCIAL.md`。
+
+## 常见问题
+
+**需要 API Key 或联网吗？**
+不需要。演示直接跑脚本化的 `MockVoiceEngine`，离线可看完整交互；接你自己的后端时才有网络请求。
+
+**能替换成别的语音识别 / 合成服务吗？**
+能。所有差异都收在 `VoiceEngine` 一个抽象类里，换引擎不改组件、不改页面。
+
+**音频文件、录音存储怎么办？**
+本套件只负责交互层，不落盘音频。录音、上传、清理都留在你的引擎实现里，策略由你定。
+
+## 链接
+
+- Gumroad：https://stephencolor.gumroad.com/l/flutter-voice-mode-kit
+- Codester：https://www.codester.com/items/76671/voicemode-flutter-voice-assistant-ui-kit
+- 商店主页：https://stephencolor.gumroad.com
+- 上一款：https://stephencolor.gumroad.com/l/flutter-ai-starter-kit
+- 开发手记：https://dev.to/stephencolor/building-a-full-screen-voice-assistant-ui-in-flutter-with-zero-dependencies-5f4p
