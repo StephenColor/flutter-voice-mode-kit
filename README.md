@@ -2,6 +2,10 @@
 
 # VoiceMode Kit for Flutter 🎙️
 
+> ### 🎮 [Try the interactive live demo →](https://stephencolor.github.io/flutter-ai-starter-kit/#voicemode)
+>
+> A clickable HTML recreation of one full voice turn — tap the mic, follow idle → listening → thinking → speaking. No install, no signup: the AI chat and kanban demos are on the same page, together with all ten kits.
+
 The full-screen voice-assistant experience for Flutter — breathing orb, live waveform, live transcript, 5-state machine — with a swappable `VoiceEngine` adapter and a scripted mock engine. Zero third-party dependencies.
 
 **[Buy on Gumroad — $2.90](https://stephencolor.gumroad.com/l/flutter-voice-mode-kit)** · **[Buy on Codester — $15](https://www.codester.com/items/76671/voicemode-flutter-voice-assistant-ui-kit)**

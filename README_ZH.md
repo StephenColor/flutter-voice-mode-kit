@@ -1,5 +1,9 @@
 # VoiceMode Kit for Flutter 🎙️
 
+> ### 🎮 [在线交互试玩 →](https://stephencolor.github.io/flutter-ai-starter-kit/#voicemode)
+>
+> 一次完整语音回合的可点击 HTML 复刻：点麦克风，看 idle → listening → thinking → speaking。不用安装、不用注册；对话套件与看板套件在同一页面，十款套件一页看完。
+
 [English](README.md) | **简体中文**
 
 **Flutter 全屏语音助手界面套件**：呼吸球体、实时声纹波形、实时字幕、五态状态机，配一个可替换的 `VoiceEngine` 适配器和一套脚本化的 Mock 引擎。**零第三方依赖。**
