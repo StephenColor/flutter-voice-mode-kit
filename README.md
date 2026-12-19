@@ -8,7 +8,7 @@
 
 The full-screen voice-assistant experience for Flutter — breathing orb, live waveform, live transcript, 5-state machine — with a swappable `VoiceEngine` adapter and a scripted mock engine. Zero third-party dependencies.
 
-**[Buy on Gumroad — $2.90](https://stephencolor.gumroad.com/l/flutter-voice-mode-kit)** · **[Buy on Codester — $15](https://www.codester.com/items/76671/voicemode-flutter-voice-assistant-ui-kit)**
+**[Buy on Gumroad — $1.90](https://stephencolor.gumroad.com/l/flutter-voice-mode-kit)** · **[Buy on Codester — $15](https://www.codester.com/items/76671/voicemode-flutter-voice-assistant-ui-kit)**
 
 > This repository is the product page: README, commercial licence and screenshots.
 > The full Flutter source is sold as a paid kit.
@@ -132,7 +132,7 @@ Commercial license: build and sell unlimited apps with it; don't resell the kit 
 ## The Flutter Production Suite
 
 Ten zero-dependency Flutter kits, 1,676 tests between them. This one is part of the series — the
-[10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite) is all ten for **$14.90**, against $29.00 bought one at a time.
+[10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite) is all ten for **$14.90**, against $19.00 bought one at a time.
 
 <p align="center">
   <a href="https://stephencolor.gumroad.com/l/flutter-production-suite">
