@@ -1,6 +1,6 @@
 # VoiceMode Kit — Commercial License / 商业许可协议
 
-> 适用于通过 [Gumroad](https://stephencolor.gumroad.com/l/flutter-voice-mode-kit) 购买的 **VoiceMode Kit for Flutter**（售价 $2.90）。
+> 适用于通过 [Gumroad](https://stephencolor.gumroad.com/l/flutter-voice-mode-kit) 购买的 **VoiceMode Kit for Flutter**（售价 $1.90）。
 > 本仓库为产品展示主页，仅含本许可协议、封面图与说明文档，不含源代码。
 >
 > Applies to **VoiceMode Kit for Flutter** purchased via Gumroad. This repository is the showcase page only — it contains this license, cover images and documentation, no source code.
