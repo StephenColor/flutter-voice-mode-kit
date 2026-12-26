@@ -103,7 +103,7 @@ The README of the download ships the full recipe, including a `shared_preference
 
 ## Quality bar
 
-- **70 tests, 8 test files — all passing**; `flutter analyze`: 0 issues
+- **80 tests, 8 test files — all passing**; `flutter analyze`: 0 issues
 - Zero third-party dependencies (`flutter_lints` is a dev dependency only)
 - RepaintBoundary-wrapped painters, one AnimationController per orb
 - Reduced-motion support (`MediaQuery.disableAnimations`)
@@ -131,7 +131,7 @@ Commercial license: build and sell unlimited apps with it; don't resell the kit 
 
 ## The Flutter Production Suite
 
-Ten zero-dependency Flutter kits, 1,699 tests between them. This one is part of the series — the
+Ten zero-dependency Flutter kits, 1,731 tests between them. This one is part of the series — the
 [10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite) is all ten for **$14.90**, against $19.00 bought one at a time.
 
 <p align="center">

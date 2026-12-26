@@ -8,7 +8,7 @@
 
 **Flutter 全屏语音助手界面套件**：呼吸球体、实时声纹波形、实时字幕、五态状态机，配一个可替换的 `VoiceEngine` 适配器和一套脚本化的 Mock 引擎。**零第三方依赖。**
 
-> 本仓库是产品展示页 —— 只放说明文档、商业许可和截图，**不含任何源代码**。完整 Flutter 源码（`flutter_voice_mode_kit` 1.0.0）作为付费套件出售。
+> 本仓库是产品展示页 —— 只放说明文档、商业许可和截图，**不含任何源代码**。完整 Flutter 源码（`flutter_voice_mode_kit` 1.0.1）作为付费套件出售。
 
 | 渠道 | 价格 | 商品页 |
 | --- | --- | --- |
@@ -140,7 +140,7 @@ class MySpeechToTextEngine implements VoiceEngine {
 
 ## 质量基线与实测数据
 
-- **70 项测试、8 个测试文件，全部通过**
+- **80 项测试、8 个测试文件，全部通过**
 - `flutter analyze`：**0 issues**（Flutter 3.50.0 / Dart 3.14.0）
 - **零第三方依赖**（`flutter_lints` 仅作为开发依赖）
 - 320 px 窄屏、横屏下均无溢出
@@ -181,7 +181,7 @@ class MySpeechToTextEngine implements VoiceEngine {
 
 ## Flutter Production Suite 全家桶
 
-十款零依赖 Flutter 套件，合计 1,699 项测试。本仓是其中之一——[10-in-1 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite) 一次拿到全部十款，**$14.90**，逐款单买则要 $19.00。
+十款零依赖 Flutter 套件，合计 1,731 项测试。本仓是其中之一——[10-in-1 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite) 一次拿到全部十款，**$14.90**，逐款单买则要 $19.00。
 
 <p align="center">
   <a href="https://stephencolor.gumroad.com/l/flutter-production-suite">
