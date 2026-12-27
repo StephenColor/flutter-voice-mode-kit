@@ -8,7 +8,7 @@
 
 The full-screen voice-assistant experience for Flutter — breathing orb, live waveform, live transcript, 5-state machine — with a swappable `VoiceEngine` adapter and a scripted mock engine. Zero third-party dependencies.
 
-**[Buy on Gumroad — $1.90](https://stephencolor.gumroad.com/l/flutter-voice-mode-kit)** · **[Buy on Codester — $15](https://www.codester.com/items/76671/voicemode-flutter-voice-assistant-ui-kit)**
+**[Buy on Gumroad — $1.90](https://stephencolor.gumroad.com/l/flutter-voice-mode-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-voice-mode-kit)** · **[Buy on Codester — $15](https://www.codester.com/items/76671/voicemode-flutter-voice-assistant-ui-kit)**
 
 > This repository is the product page: README, commercial licence and screenshots.
 > The full Flutter source is sold as a paid kit.
@@ -122,20 +122,20 @@ Commercial license: build and sell unlimited apps with it; don't resell the kit 
 
 ## Links
 
-- Gumroad: https://stephencolor.gumroad.com/l/flutter-voice-mode-kit
+- Gumroad: https://stephencolor.gumroad.com/l/flutter-voice-mode-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-voice-mode-kit
 - Codester: https://www.codester.com/items/76671/voicemode-flutter-voice-assistant-ui-kit
-- Store: https://stephencolor.gumroad.com
-- Previous kit: [flutter-ai-starter-kit](https://stephencolor.gumroad.com/l/flutter-ai-starter-kit)
+- Store: https://stephencolor.gumroad.com?utm_source=github&utm_medium=repo&utm_campaign=flutter-voice-mode-kit
+- Previous kit: [flutter-ai-starter-kit](https://stephencolor.gumroad.com/l/flutter-ai-starter-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-voice-mode-kit)
 
 ---
 
 ## The Flutter Production Suite
 
 Ten zero-dependency Flutter kits, 1,731 tests between them. This one is part of the series — the
-[10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite) is all ten for **$14.90**, against $19.00 bought one at a time.
+[10-in-1 bundle](https://stephencolor.gumroad.com/l/flutter-production-suite?utm_source=github&utm_medium=repo&utm_campaign=flutter-voice-mode-kit) is all ten for **$14.90**, against $19.00 bought one at a time.
 
 <p align="center">
-  <a href="https://stephencolor.gumroad.com/l/flutter-production-suite">
+  <a href="https://stephencolor.gumroad.com/l/flutter-production-suite?utm_source=github&utm_medium=repo&utm_campaign=flutter-voice-mode-kit">
     <img src="showcase/series-cover-1280x720.png" alt="The ten kits of the Flutter Production Suite" width="880">
   </a>
 </p>
