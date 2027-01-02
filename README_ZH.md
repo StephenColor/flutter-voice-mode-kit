@@ -177,6 +177,36 @@ class MySpeechToTextEngine implements VoiceEngine {
 - 上一款：https://stephencolor.gumroad.com/l/flutter-ai-starter-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-voice-mode-kit
 - 开发手记：https://dev.to/stephencolor/building-a-full-screen-voice-assistant-ui-in-flutter-with-zero-dependencies-5f4p
 
+## 已验证测试与已修 Bug 日志
+
+- **测试套件 —— 80 项测试：通过 80、跳过 0、失败 0。** `flutter analyze`：0 问题。
+- **测试全绿之后才抓出并修掉的真 Bug：5 个** —— 状态机 · 生命周期 · 大字号排版。
+- **Bug 日志摘录（据审计记录译出）：**
+
+> 在转写进行中按麦克风停止，会让控制器永久卡在“processing”状态；离开语音页面时引擎从未被停掉，于是上一条回复会继续填进下一次会话。
+
+以上数字与公开的 [2026 归档站](https://stephencolor.github.io/ios-flutter-2026-archive/) 一致：十款 Flutter 套件合计 1,731 项测试、20 个真 Bug（2026 年 12 月审计）。
+
+## 已知局限 / 不在范围内
+
+- **本仓库是展示页，不是商品本身。** 这里只有 README、授权与截图；完整源码（`lib/` 与 80 项测试）在付费压缩包里。本仓没有任何 `.dart` 文件。
+- **技术栈与要求：** Flutter 3.35+（在 3.50 上验证；套件用到 `RadioGroup` 与 `Color.withValues`），Dart 3.9+；零第三方依赖（`flutter_lints` 仅是开发依赖）。
+- **演示离线且脚本化。** `MockVoiceEngine` 播放一段固定对话，带模拟的局部结果与延迟；演示里没有麦克风、网络或 API Key。
+- **真实语音由你接入。** 套件是交互层：实现 `VoiceEngine`（例如 `speech_to_text`、Whisper 或某个 TTS 服务）与 `requestPermission()`，组件无需改动。套件不落盘、不上传音频 —— 录音、存储与清理都留在你的引擎里。
+- **测试套件驱动的是 `MockVoiceEngine`**；真实识别器只通过你写的适配器运行。
+- **不含 `android/` 与 `ios/` 目录**；快速开始用 `flutter create` 建工程，再把 `lib/` 放进去。
+
+## 购买前须知（FAQ）
+
+**压缩包里有什么？买之前能先试用吗？**
+Gumroad 压缩包里是完整 Flutter 源码（`lib/`）、80 项测试、`CHANGELOG.md`、README 与商业授权。买前可以先[点开在线演示](https://stephencolor.github.io/flutter-ai-starter-kit/#voicemode)：一轮完整语音（idle → listening → thinking → speaking），HTML 版，无需安装。
+
+**拿到的是什么授权？能用在客户项目里吗？**
+商业授权，一次买断：可用于不限数量的 App 并直接售卖成品，可修改、可闭源发布；不得转售套件本身。完整条款见 `LICENSE-COMMERCIAL.md`。
+
+**退款、支付方式和全家桶怎么算？**
+30 天退款保证 —— 回复 Gumroad 收据即可退款。Gumroad 结账目前仅支持银行卡付款，结账页不提供 PayPal。也可以看 [Flutter Production Suite 全家桶](https://stephencolor.gumroad.com/l/flutter-production-suite?utm_source=github&utm_medium=repo&utm_campaign=flutter-voice-mode-kit)：十款一起 **$14.90**（单买合计 $19.00）。
+
 ---
 
 ## Flutter Production Suite 全家桶

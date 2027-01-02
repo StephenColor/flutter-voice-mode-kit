@@ -127,6 +127,36 @@ Commercial license: build and sell unlimited apps with it; don't resell the kit 
 - Store: https://stephencolor.gumroad.com?utm_source=github&utm_medium=repo&utm_campaign=flutter-voice-mode-kit
 - Previous kit: [flutter-ai-starter-kit](https://stephencolor.gumroad.com/l/flutter-ai-starter-kit?utm_source=github&utm_medium=repo&utm_campaign=flutter-voice-mode-kit)
 
+## Verified Tests & Fixed-Bug Log
+
+- **Test suite — 80 tests: 80 passed, 0 skipped, 0 failing.** `flutter analyze`: 0 issues.
+- **Real bugs found after the suite was green: 5** — state machine · lifecycle · text scaling.
+- **From the bug log (quoted from the audit record):**
+
+> Tapping the mic to stop mid-transcript left the controller permanently in “processing”; leaving the voice screen never stopped the engine, so the previous reply kept filling the next session.
+
+Counts match the [2026 archive](https://stephencolor.github.io/ios-flutter-2026-archive/) snapshot: 1,731 tests and 20 real bugs across the ten Flutter kits (December 2026 audit).
+
+## Known Limitations / Out of Scope
+
+- **This repository is the showcase, not the product.** README, licence and screenshots live here; the full source (`lib/` and its 80-test suite) is the commercial package. No `.dart` files live here.
+- **Stack and requirements:** Flutter 3.35+ (verified on 3.50; the kit uses `RadioGroup` and `Color.withValues`), Dart 3.9+; zero third-party dependencies (`flutter_lints` is a dev dependency only).
+- **The demo is offline and scripted.** `MockVoiceEngine` plays a fixed conversation with simulated partials and latency; there is no microphone, network or API key in the demo.
+- **Real speech is yours to wire.** The kit is the interaction layer: implement `VoiceEngine` (for example `speech_to_text`, Whisper or a TTS service) and `requestPermission()`; the widgets stay unchanged. No audio is persisted or uploaded — recording, storage and cleanup stay in your engine.
+- **The test suite drives `MockVoiceEngine`**; a real recogniser is only exercised through the adapter you write.
+- **No `android/` or `ios/` folders**; the quick start creates an app with `flutter create` and drops `lib/` in.
+
+## Before You Buy (FAQ)
+
+**What is in the ZIP, and can I try it before buying?**
+The Gumroad ZIP carries the full Flutter source (`lib/`), the 80-test suite, `CHANGELOG.md`, the README and the commercial licence. Before buying, [try the clickable demo](https://stephencolor.github.io/flutter-ai-starter-kit/#voicemode): one full voice turn — idle → listening → thinking → speaking — in HTML, no install.
+
+**What licence do I get, and can I use it in client work?**
+Commercial licence, one-time purchase: build and sell unlimited apps with it; modification and closed-source distribution allowed, no resale of the kit itself. Full terms: `LICENSE-COMMERCIAL.md`.
+
+**What about refunds, payment methods and the bundle?**
+30-day money-back guarantee — reply to your Gumroad receipt. Gumroad checkout accepts card payments; PayPal is not offered at checkout. Or get all ten Flutter kits for **$14.90** in the [Flutter Production Suite bundle](https://stephencolor.gumroad.com/l/flutter-production-suite?utm_source=github&utm_medium=repo&utm_campaign=flutter-voice-mode-kit) (vs $19.00 bought one at a time).
+
 ---
 
 ## The Flutter Production Suite
